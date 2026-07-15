@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LLM from Scratch — Learn &amp; Concept Graph</title>
+  <meta name="description" content="Learn how large language models work with full lessons, quizzes, and an interactive concept graph." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=4" />
+</head>
+<body>
+  <header class="app-header">
+    <h1><span>LLM</span> Concept Graph</h1>
+    <span class="header-sub">Lessons · quizzes · interactive map</span>
+    <div class="header-actions">
+      <div class="search-box">
+        <input id="search-input" type="search" placeholder="Search concepts…" autocomplete="off" />
+      </div>
+      <button class="btn active" id="btn-graph" type="button">Graph</button>
+      <button class="btn" id="btn-learn" type="button"
+        onclick="window.LLMApp &amp;&amp; window.LLMApp.continueLearning(); return false;">Learn</button>
+      <button class="btn" id="btn-overview" type="button">Overview</button>
+      <button class="btn" id="btn-index" type="button">Index</button>
+      <button class="btn" id="btn-reset" type="button" title="Reset graph view">⟲</button>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <h2>Your progress</h2>
+        <div class="overall-progress" id="sidebar-progress">
+          <div class="label" id="sidebar-progress-label">0 / 35 lessons passed</div>
+          <div class="bar"><span id="sidebar-progress-bar" style="width:0%"></span></div>
+        </div>
+        <!-- Inline onclick is intentional: works even if app.js binding fails -->
+        <button class="btn btn-primary start-learn-btn" id="btn-continue-learn" type="button"
+          onclick="if(window.LLMApp){window.LLMApp.continueLearning();}else{alert('App is still loading. Wait 1s or hard-refresh (Ctrl+Shift+R).');} return false;">
+          Start learning →
+        </button>
+      </div>
+      <div class="sidebar-section">
+        <h2>Categories</h2>
+        <ul class="category-list" id="category-list"></ul>
+      </div>
+      <div class="sidebar-section">
+        <h2>Architecture pipeline</h2>
+        <ul class="pipeline-list" id="pipeline-list"></ul>
+      </div>
+      <div class="sidebar-scroll">
+        <div class="sidebar-section" style="border:none;padding-bottom:0">
+          <h2>Concepts</h2>
+        </div>
+        <ul class="node-list" id="node-list"></ul>
+      </div>
+    </aside>
+
+    <main class="graph-area">
+      <canvas id="graph-canvas"></canvas>
+      <div class="graph-legend" id="graph-legend"></div>
+      <div class="graph-hint" id="graph-hint">Drag nodes · Scroll to zoom · Click to explore · Learn for full lessons</div>
+      <div class="overview-view" id="overview-view"></div>
+      <div class="index-view" id="index-view"></div>
+    </main>
+
+    <aside class="detail-panel" id="detail-panel">
+      <div id="detail-content" style="display:flex;flex-direction:column;height:100%;overflow:hidden"></div>
+    </aside>
+  </div>
+
+  <!-- Full-viewport learn shell (outside graph-area so canvas cannot cover it) -->
+  <div class="learn-view" id="learn-view" aria-hidden="true">
+    <div class="learn-topbar">
+      <button class="btn" id="btn-learn-back" type="button"
+        onclick="window.LLMApp &amp;&amp; window.LLMApp.closeLearn(); return false;">← Back</button>
+      <div class="lesson-title" id="learn-title">Lesson</div>
+      <div class="learn-meta">
+        <span class="progress-pill" id="learn-progress-pill">—</span>
+        <span id="learn-est"></span>
+      </div>
+      <button class="btn" id="btn-learn-prev" type="button"
+        onclick="window.LLMApp &amp;&amp; window.LLMApp.prevLesson(); return false;">Prev</button>
+      <button class="btn" id="btn-learn-next" type="button"
+        onclick="window.LLMApp &amp;&amp; window.LLMApp.nextLesson(); return false;">Next</button>
+    </div>
+    <div class="learn-body">
+      <div class="learn-main" id="learn-main"></div>
+      <aside class="learn-aside" id="learn-aside"></aside>
+    </div>
+  </div>
+
+  <div class="tooltip" id="tooltip"></div>
+
+  <!-- Floating button: always reachable even if sidebar layout clips -->
+  <button type="button" class="fab-learn" id="fab-learn"
+    onclick="if(window.LLMApp){window.LLMApp.continueLearning();}else{alert('App still loading — hard-refresh (Ctrl+Shift+R).');} return false;">
+    Start learning →
+  </button>
+
+  <script src="data/graph.js?v=4"></script>
+  <script src="data/lessons.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
+</body>
+</html>
